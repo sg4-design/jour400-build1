@@ -404,6 +404,9 @@
       height: 100%;
       background: var(--bg-canvas);
     }
+    svg#localSvg text {
+      font-family: "Libre Franklin", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
 
     /* NEIGHBORHOOD GEOMETRY - REFINED EDITORIAL PALETTE */
     .neighborhood-polygon {
@@ -442,9 +445,9 @@
     #area-19.neighborhood-polygon { fill: #1c3539; fill-opacity: 0.82; stroke: #36656c; stroke-width: 0.85; } /* Belmont Cragin - sea slate */
     #area-4.neighborhood-polygon  { fill: #252d42; fill-opacity: 0.82; stroke: #45557d; stroke-width: 0.85; } /* Lincoln Square - denim */
 
-    /* CARTOGRAPHIC TEXT LABELS - EDITORIAL FRANKLIN GOTHIC */
+    /* CARTOGRAPHIC TEXT LABELS - CLEAN SANS-SERIF */
     .map-label {
-      font-family: var(--font-sans);
+      font-family: "Libre Franklin", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       font-size: 4.8px;
       font-weight: 700;
       letter-spacing: 0.22em;
@@ -459,10 +462,10 @@
     }
 
     .map-label-avondale {
-      font-family: var(--font-sans);
+      font-family: "Libre Franklin", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       font-size: 4.6px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       fill: #ffffff;
       stroke: #15161e;
       stroke-width: 0.95px;
@@ -478,7 +481,7 @@
       pointer-events: none;
     }
     .road-label {
-      font-family: var(--font-sans);
+      font-family: "Libre Franklin", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       font-size: 2.2px;
       font-weight: 600;
       letter-spacing: 0.16em;
@@ -519,7 +522,7 @@
       r: 4.2;
     }
     .library-pin-group .pin-text {
-      font-family: var(--font-sans);
+      font-family: "Libre Franklin", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       font-size: 3.6px;
       font-weight: 600;
       letter-spacing: 0.04em;
@@ -679,14 +682,14 @@ Sunday, 1 to 5 p.m.</span>
         <div class="nyt-sources-inline">
           <a href="https://avondale-library.org/" target="_blank" rel="noopener">Friends of Avondale Library</a> &bull;
           <a href="https://www.chicago.gov/city/en/depts/cpl/dataset/library_locations.html" target="_blank" rel="noopener">CPL Dataset</a> &bull;
-          <a href="https://www.google.com/maps" target="_blank" rel="noopener">Google Maps</a> &bull;
-          <a href="https://www.avondaleneighbors.org/" target="_blank" rel="noopener">Avondale Neighbors</a>
+          <a href="https://www.google.com/maps" target="_blank" rel="noopener">Google Maps</a>
         </div>
         <div class="nyt-sources-note">
-          Built with Antigravity, an AI coding agent.
+          Built with Antigravity, an AI coding agent.<br />
+          Created by Sophie Goldstein for JOUR400.
         </div>
         <div class="nyt-sources-updated">
-          Last updated: <span id="lastUpdatedDate">11/18/2026</span>
+          Last updated: <span id="lastUpdatedDate">11/30/2026</span>
         </div>
       </footer>
 
@@ -815,7 +818,7 @@ Sunday, 1 to 5 p.m.</span>
               <animate attributeName="opacity" values="0.8;0.2;0.8" dur="1.8s" repeatCount="indefinite" />
             </circle>
             <circle cx="0" cy="0" r="3.2" fill="#38bdf8" stroke="#ffffff" stroke-width="0.9" />
-            <text x="0" y="-5.4" font-family="var(--font-sans)" font-size="3.5px" letter-spacing="0.12em" font-weight="800" fill="#38bdf8" text-anchor="middle" paint-order="stroke fill" stroke="#15161e" stroke-width="0.85px">YOU ARE HERE</text>
+            <text x="0" y="-5.4" font-family="'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="3.5px" letter-spacing="0.12em" font-weight="800" fill="#38bdf8" text-anchor="middle" paint-order="stroke fill" stroke="#15161e" stroke-width="0.85px">YOU ARE HERE</text>
           </g>
 
                   <!-- MAP SCALE BAR -->
@@ -823,7 +826,7 @@ Sunday, 1 to 5 p.m.</span>
             <line x1="0" y1="0" x2="24.5" y2="0" stroke="#94a3b8" stroke-width="0.8" />
             <line x1="0" y1="-1.5" x2="0" y2="1.5" stroke="#94a3b8" stroke-width="0.8" />
             <line x1="24.5" y1="-1.5" x2="24.5" y2="1.5" stroke="#94a3b8" stroke-width="0.8" />
-            <text x="12.25" y="-2" font-family="var(--font-sans)" font-size="2.2px" font-weight="600" letter-spacing="0.16em" fill="#94a3b8" text-anchor="middle">1 MILE</text>
+            <text x="12.25" y="-2" font-family="'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="2.2px" font-weight="600" letter-spacing="0.16em" fill="#94a3b8" text-anchor="middle">1 MILE</text>
           </g>
         </svg>
       </div>
@@ -1320,17 +1323,6 @@ Sunday, 1 to 5 p.m.</span>
 
     // Initial state: default Avondale center (Belmont & Kedzie)
     updateLocation({ x: 326.5, y: 171.5 }, "W. Belmont Ave & N. Kedzie Ave");
-
-    // DYNAMIC "LAST UPDATED" DATE
-    function updateLastUpdatedDate() {
-      const now = new Date();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      const y = now.getFullYear();
-      const dateEl = document.getElementById("lastUpdatedDate");
-      if (dateEl) dateEl.textContent = `${m}/${d}/${y}`;
-    }
-    updateLastUpdatedDate();
 
   </script>
 </body>
